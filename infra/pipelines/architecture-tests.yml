@@ -1,0 +1,42 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+
+  - task: UseDotNet@2
+    displayName: Setup .NET SDK
+    inputs:
+      packageType: sdk
+      version: 10.0.x
+
+  - script: dotnet restore BetPlatform.slnx
+    displayName: Restore solution
+
+  - script: dotnet build BetPlatform.slnx --configuration Release --no-restore
+    displayName: Build solution
+
+  - script: dotnet test tests/ArchitectureTests/ArchitectureTests.csproj --configuration Release --no-build --results-directory tests/ArchitectureTests/TestResults --logger "trx;LogFileName=architecture-tests.trx"
+    displayName: Run architecture tests
+    env:
+      ARCH_TEST_STRICT_TARGETS: "true"
+      ARCH_TEST_ASSEMBLY_ROOT: $(Build.SourcesDirectory)
+
+  - task: PublishTestResults@2
+    displayName: Publish architecture test results
+    condition: always()
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: tests/ArchitectureTests/TestResults/*.trx
+      failTaskOnFailedTests: true
+      testRunTitle: Architecture Tests

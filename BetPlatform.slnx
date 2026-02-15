@@ -1,0 +1,48 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/core-platform/">
+    <Project Path="core-platform/BetPlatform.CorePlatform.csproj" />
+  </Folder>
+  <Folder Name="/edge/" />
+  <Folder Name="/edge/product-api/">
+    <Project Path="edge/product-api/BetPlatform.Edge.ProductApi.csproj" />
+  </Folder>
+  <Folder Name="/services/" />
+  <Folder Name="/services/bonus-service/">
+    <Project Path="services/bonus-service/BetPlatform.Services.Bonus.csproj" />
+  </Folder>
+  <Folder Name="/services/catalog-service/">
+    <Project Path="services/catalog-service/BetPlatform.Services.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/services/compliance-service/">
+    <Project Path="services/compliance-service/BetPlatform.Services.Compliance.csproj" />
+  </Folder>
+  <Folder Name="/services/identity-service/">
+    <Project Path="services/identity-service/BetPlatform.Services.Identity.csproj" />
+  </Folder>
+  <Folder Name="/services/notification-service/">
+    <Project Path="services/notification-service/BetPlatform.Services.Notification.csproj" />
+  </Folder>
+  <Folder Name="/services/operator-integration-service/">
+    <Project Path="services/operator-integration-service/BetPlatform.Services.OperatorIntegration.csproj" />
+  </Folder>
+  <Folder Name="/services/payments-service/">
+    <Project Path="services/payments-service/BetPlatform.Services.Payments.csproj" />
+  </Folder>
+  <Folder Name="/services/reporting-reconciliation-service/">
+    <Project Path="services/reporting-reconciliation-service/BetPlatform.Services.ReportingReconciliation.csproj" />
+  </Folder>
+  <Folder Name="/services/risk-fraud-service/">
+    <Project Path="services/risk-fraud-service/BetPlatform.Services.RiskFraud.csproj" />
+  </Folder>
+  <Folder Name="/services/trading-odds-service/">
+    <Project Path="services/trading-odds-service/BetPlatform.Services.TradingOdds.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArchitectureTests/ArchitectureTests.csproj" />
+  </Folder>
+</Solution>
